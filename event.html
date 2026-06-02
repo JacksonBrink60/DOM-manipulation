@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .hidden{
+            display: none;
+        }
+        img{
+            display: block;
+            width: 100px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="kerry" class="hidden">
+        <video src="have a free sample.mp4"></video> <!--Not My Controls!!!!!!!!!-->
+    </div>
+    <div class="container">
+        <a id="offTask" href="https://www.coolmathgames.com/0-bob-the-robber" target="_blank">Kerry is always up to good</a>
+        <img src="its so beautiful.png" alt="">
+    </div>
+    <script>
+        const kerrysVideo = document.querySelector("video")
+        const kerry = document.getElementById("kerry")
+        const offTask = document.getElementById("offTask")
+
+        offTask.addEventListener("click", (e)=>{
+            event.preventDefault(); ///stop the link
+            console.log("clicked", event.target.tagName);
+            kerry.classList.remove("hidden");
+            kerrysVideo.play();
+            kerrysVideo.loop = true;
+            kerrysVideo.playbackRate = 16;
+
+            for(let i = 1; i < 17; i++){
+                let newNode = kerrysVideo.cloneNode(true);
+                newNode.style.position = "absolute";
+                newNode.style.left = (20*i) +"px";
+                newNode.style.top = (20*i) +"px";
+                document.body.append(newNode)
+                newNode.play();
+                newNode.loop = true;
+                newNode.playbackRate = i
+            }
+            /*
+            let j = 0
+            while(j ?< 20){
+                j++
+            }
+            */
+        })
+
+        const saveUs = document.querySelector("img")
+        saveUs.addEventListener("click", function(e){
+            const videos = document.querySelectorAll("body > video");
+            for(vid of videos){
+                vid.remove();
+            }
+        })
+    </script>
+</body>
+</html>

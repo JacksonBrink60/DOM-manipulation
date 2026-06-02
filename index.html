@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skong</title>
+    <style>
+        .highlight {
+            background-color: yellow;
+        }
+        .bolded {
+            font-weight: bold;
+            font-size: 2em;
+        }
+    </style>
+</head>
+<body>
+    <div id="title" class="hero">Hello!</div>
+    <ul>
+        <li class="item">A</li>
+        <li class="item">B</li>
+        <li class="item bolded" id="targetMe">C is a letter</li>
+    </ul>
+    <img id="skong" src="https://th.bing.com/th?q=Bowler+CR&w=300&h=300" alt="">
+    <script>
+        //this is where we can run javascript
+        //note: comments are done with // - line comment or /*block comment*/
+        /*WebTransportDatagramDuplexStream
+        WebTransportDatagramDuplexStream
+        WebTransportDatagramDuplexStream*/
+
+        /*Manipulation is getting objects from the document and changing them in some way*/
+
+        //Ways to "get" objects
+        const byId = document.getElementById("title");
+        console.log(byId);
+        //does not crash but undefined is stored
+        const badElement = document.getElementById("notfound");
+        // doing anything with is will crash
+
+        //2
+        //to select THE FIRST element based on selector (like css selector)
+        //returns a single element
+        const byQs = document.querySelector(".item");
+        byQs.style.color  = "red";
+        byQs.name = "first li";
+
+        //3
+        //use let for declaring non constant variables
+        let targetClass = "item";
+        //this will return all items with class=item
+        const allItems = document.getElementsByClassName(targetClass);
+        console.log(allItems);// this is an HTML COLLECTION
+        //because it's a collection  this doesn't work:
+        //allItems.style = "color:blue"
+        allItems[1].style.color = "purple";
+
+        //4
+        //this will also return a collection
+        let allLis = document.querySelectorAll("li");
+        allLis[0].style.fontSize = "5em"; //but in CSS it's font size!?!?!?!?!?!?!?!
+        allLis[1].style.textDecoration = "underline";
+
+        //add/change content
+        allLis[1].innerText = "I was changed by JS"
+
+        const theUL = document.querySelector("ul")
+        console.log(theUL.innerHTML)
+        theUL.innerHTML += "<li>Logan is sad</li>"
+
+        //change attrabute
+        const skong = document.getElementById("skong");
+        skong.style.width = "200px";
+        //you can do things without the const (chaining):
+        document.getElementById("skong").src = "https://i.pinimg.com/736x/7e/12/c7/7e12c76a6f8208d7f3d86de28797c609.jpg"
+
+        allLis = document.querySelectorAll("li")
+
+        const target = document.getElementById("targetMe")
+        //Add/remove classes
+        target.classList.remove("bolded") //NOOOOOOOOOOOOO NOT BOLDED!!!!!!
+        target.classList.add("highlight")
+    </script>
+</body>
+</html>
